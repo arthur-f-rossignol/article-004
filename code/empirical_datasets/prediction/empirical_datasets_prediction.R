@@ -132,6 +132,7 @@ TMB_SRC_SDM <- r"(
       for (int j = 0; j < S; j++) {
 
         Type eta = Type(0.0);
+        
         for (int k = 0; k < K; k++) {
           eta += X(i, k) * beta(k, j);
         }
@@ -203,9 +204,11 @@ TMB_SRC_JSDM <- r"(
       for (int j = 0; j < S; j++) {
 
         Type eta = Type(0.0);
+        
         for (int k = 0; k < K; k++) {
           eta += X(i, k) * beta(k, j);
         }
+        
         eta += lambda(j) * W(i);
 
         Type s = Type(2.0) * Y(i, j) - Type(1.0);
