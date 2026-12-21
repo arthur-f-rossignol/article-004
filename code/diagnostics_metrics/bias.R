@@ -41,19 +41,22 @@ compute_bias <- function(estimates, true_value, data_model) {
   }
   
   magnitude_levels  <- c(0.05, 0.1, 0.5, 1)
-  n0      <- sum(vapply(magnitude_levels,
+  
+  n_0     <- sum(vapply(magnitude_levels,
                         function(L) mean(pop >= -L & pop <= L) >= 0.95,
                         logical(1)))
-  nplus   <- sum(vapply(magnitude_levels,
+  
+  n_plus  <- sum(vapply(magnitude_levels,
                         function(L) mean(pop >= L) >= 0.95,
                         logical(1)))
-  nminus  <- sum(vapply(magnitude_levels,
+  
+  n_minus <- sum(vapply(magnitude_levels,
                         function(L) mean(pop <= -L) >= 0.95,
                         logical(1)))
 
-  magnitude <- paste0(strrep("0", n0),
-                      strrep("+", nplus),
-                      paste(rep("-", nminus), collapse = " "))
+  magnitude <- paste0(strrep("0", n_0),
+                      strrep("+", n_plus),
+                      paste(rep("-", n_minus), collapse = " "))
 
   return(list(mean_bias    = value_mean_bias,
               median_bias  = value_median_bias,
