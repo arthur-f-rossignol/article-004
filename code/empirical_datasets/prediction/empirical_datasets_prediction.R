@@ -12,6 +12,36 @@
 ##                                                                            ##
 ################################################################################
 
+# The six datasets, and the code that prepares them, come from the following works.
+#
+# dataset.1: Harris, D. J. (2015). Generating realistic assemblages with a joint
+#            species distribution model. Methods Ecol. Evol. 6, 465-473.
+#            https://doi.org/10.1111/2041-210X.12332
+#
+# dataset.2: Ovaskainen, O., Roy, D. B., Fox, R. & Anderson, B. J. (2016).
+#            Uncovering hidden spatial structure in species communities with
+#            spatially explicit joint species distribution models.
+#            Methods Ecol. Evol. 7, 428-436. https://doi.org/10.1111/2041-210X.12502
+#
+# dataset.3: Xu, W. & Butt, B. (2024). Rethinking livestock encroachment at a
+#            protected area boundary. Proc. Natl. Acad. Sci. USA 121, e2403655121.
+#            https://doi.org/10.1073/pnas.2403655121
+#
+# dataset.4: Pollock, L. J., Tingley, R., Morris, W. K., Golding, N.,
+#            O'Hara, R. B., Parris, K. M., Vesk, P. A. & McCarthy, M. A. (2014).
+#            Understanding co-occurrence by modelling species simultaneously with
+#            a Joint Species Distribution Model (JSDM). Methods Ecol. Evol. 5,
+#            397-406. https://doi.org/10.1111/2041-210X.12180
+#
+# dataset.5: Abrego, N., Niittynen, P., Kemppinen, J. & Ovaskainen, O. (2025).
+#            Joint species-trait distribution modeling: the role of intraspecific
+#            trait variation in community assembly. Ecology 106, e70174.
+#            https://doi.org/10.1002/ecy.70174
+#
+# dataset.6: Choler, P. (2005). Consistent shifts in Alpine plant traits along a
+#            mesotopographical gradient. Arct. Antarct. Alp. Res. 37, 444-453.
+#            https://doi.org/10.1657/1523-0430(2005)037[0444:CSIAPT]2.0.CO;2
+
 ## PACKAGES ####################################################################
 
 library(tidyverse)
