@@ -12,6 +12,36 @@
 ##                                                                            ##
 ################################################################################
 
+# The six datasets, and the code that prepares them, come from the following works.
+#
+# dataset.1: Harris, D. J. (2015). Generating realistic assemblages with a joint
+#            species distribution model. Methods Ecol. Evol. 6, 465-473.
+#            https://doi.org/10.1111/2041-210X.12332
+#
+# dataset.2: Ovaskainen, O., Roy, D. B., Fox, R. & Anderson, B. J. (2016).
+#            Uncovering hidden spatial structure in species communities with
+#            spatially explicit joint species distribution models.
+#            Methods Ecol. Evol. 7, 428-436. https://doi.org/10.1111/2041-210X.12502
+#
+# dataset.3: Xu, W. & Butt, B. (2024). Rethinking livestock encroachment at a
+#            protected area boundary. Proc. Natl. Acad. Sci. USA 121, e2403655121.
+#            https://doi.org/10.1073/pnas.2403655121
+#
+# dataset.4: Pollock, L. J., Tingley, R., Morris, W. K., Golding, N.,
+#            O'Hara, R. B., Parris, K. M., Vesk, P. A. & McCarthy, M. A. (2014).
+#            Understanding co-occurrence by modelling species simultaneously with
+#            a Joint Species Distribution Model (JSDM). Methods Ecol. Evol. 5,
+#            397-406. https://doi.org/10.1111/2041-210X.12180
+#
+# dataset.5: Abrego, N., Niittynen, P., Kemppinen, J. & Ovaskainen, O. (2025).
+#            Joint species-trait distribution modeling: the role of intraspecific
+#            trait variation in community assembly. Ecology 106, e70174.
+#            https://doi.org/10.1002/ecy.70174
+#
+# dataset.6: Choler, P. (2005). Consistent shifts in Alpine plant traits along a
+#            mesotopographical gradient. Arct. Antarct. Alp. Res. 37, 444-453.
+#            https://doi.org/10.1657/1523-0430(2005)037[0444:CSIAPT]2.0.CO;2
+
 ## PACKAGES ####################################################################
 
 library(tidyverse)
@@ -113,9 +143,11 @@ PCA <- function(X,
 
 ## DATASET LOADING #############################################################
 
+
 data_loading <- function(name) {
   
   if (name == "dataset.1") {
+    ## Harris (2015); files compiled by Wilkinson et al. (2019)
     
     spe <- read.csv(file.path(data_dir, "birds", "Birds_PA.csv"))
     env <- read.csv(file.path(data_dir, "birds", "Birds_Cov.csv"))
@@ -124,6 +156,7 @@ data_loading <- function(name) {
     X <- data.matrix(env)
     
   } else if (name == "dataset.2") {
+    ## Ovaskainen et al. (2016); files compiled by Wilkinson et al. (2019)
     
     spe <- read.csv(file.path(data_dir, "butterflies", "Butterfly_PA.csv"))
     env <- read.csv(file.path(data_dir, "butterflies", "Butterfly_Cov.csv"))
@@ -132,6 +165,7 @@ data_loading <- function(name) {
     X <- data.matrix(env[, -1])
     
   } else if (name == "dataset.3") {
+    ## Xu & Butt (2024); data and code: https://doi.org/10.5281/zenodo.10688128
     
     data <- read_rds(file.path(data_dir, "mara", "mara_animal_compiled.rds")) %>%
       mutate(Site      = as.numeric(Site),
@@ -159,6 +193,7 @@ data_loading <- function(name) {
     X <- data.matrix(XData)
     
   } else if (name == "dataset.4") {
+    ## Pollock et al. (2014), as distributed in the R package jSDM
     
     data("eucalypts", package = "jSDM")
     
@@ -166,6 +201,7 @@ data_loading <- function(name) {
     X <- data.matrix(eucalypts[, 13:19])
     
   } else if (name == "dataset.5") {
+    ## Abrego et al. (2025); data and code: https://doi.org/10.5281/zenodo.15280766
     
     data <- read.csv(file.path(data_dir, "kilpisjarvi",
                                "Kilpisjarvi_plant_data.csv"))
@@ -196,13 +232,14 @@ data_loading <- function(name) {
     X <- data.matrix(X)
     
   } else if (name == "dataset.6") {
+    ## Choler (2005), via ade4 and jSDM; preparation as in the jSDM vignette
+    ## "jSDM with traits"
     
     data("aravo", package = "jSDM")
     
     Y <- apply(aravo$spe > 0, 2, as.numeric)
     Y <- Y[, colSums(Y) >= 5]
     X <- data.matrix(cbind(poly(aravo$env$Snow, 2)))
-    
   }
   
   return(list(Y = Y, X = X))
