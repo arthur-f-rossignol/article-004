@@ -481,7 +481,8 @@ model_info <- list(dataset_name      = dataset_name,
                    jsdm_diagnostics  = JSDM_results$diagnostics,
                    sdm_diagnostics   = SDM_results$diagnostics,
                    seed              = seed,
-                   total_time        = as.numeric(difftime(Sys.time(), t_start,
+                   total_time        = as.numeric(difftime(Sys.time(), 
+                                                           t_start,
                                                            units = "secs")))
 
 dir.create(results_dir, showWarnings = FALSE, recursive = TRUE)
