@@ -232,7 +232,7 @@ data_loading <- function(name) {
     X <- data.matrix(X)
     
   } else if (name == "dataset.6") {
-    ## Choler (2005)
+    ## Choler (2005) & Poggiato et al. (2021)
     
     data("aravo", package = "jSDM")
     
