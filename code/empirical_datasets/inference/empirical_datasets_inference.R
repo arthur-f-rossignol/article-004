@@ -147,7 +147,7 @@ PCA <- function(X,
 data_loading <- function(name) {
   
   if (name == "dataset.1") {
-    ## Harris (2015); files compiled by Wilkinson et al. (2019)
+    ## Harris (2015)
     
     spe <- read.csv(file.path(data_dir, "birds", "Birds_PA.csv"))
     env <- read.csv(file.path(data_dir, "birds", "Birds_Cov.csv"))
@@ -156,7 +156,7 @@ data_loading <- function(name) {
     X <- data.matrix(env)
     
   } else if (name == "dataset.2") {
-    ## Ovaskainen et al. (2016); files compiled by Wilkinson et al. (2019)
+    ## Ovaskainen et al. (2016)
     
     spe <- read.csv(file.path(data_dir, "butterflies", "Butterfly_PA.csv"))
     env <- read.csv(file.path(data_dir, "butterflies", "Butterfly_Cov.csv"))
@@ -165,7 +165,7 @@ data_loading <- function(name) {
     X <- data.matrix(env[, -1])
     
   } else if (name == "dataset.3") {
-    ## Xu & Butt (2024); data and code: https://doi.org/10.5281/zenodo.10688128
+    ## Xu & Butt (2024)
     
     data <- read_rds(file.path(data_dir, "mara", "mara_animal_compiled.rds")) %>%
       mutate(Site      = as.numeric(Site),
@@ -193,7 +193,7 @@ data_loading <- function(name) {
     X <- data.matrix(XData)
     
   } else if (name == "dataset.4") {
-    ## Pollock et al. (2014), as distributed in the R package jSDM
+    ## Pollock et al. (2014)
     
     data("eucalypts", package = "jSDM")
     
@@ -201,7 +201,7 @@ data_loading <- function(name) {
     X <- data.matrix(eucalypts[, 13:19])
     
   } else if (name == "dataset.5") {
-    ## Abrego et al. (2025); data and code: https://doi.org/10.5281/zenodo.15280766
+    ## Abrego et al. (2025)
     
     data <- read.csv(file.path(data_dir, "kilpisjarvi",
                                "Kilpisjarvi_plant_data.csv"))
@@ -232,8 +232,7 @@ data_loading <- function(name) {
     X <- data.matrix(X)
     
   } else if (name == "dataset.6") {
-    ## Choler (2005), via ade4 and jSDM; preparation as in the jSDM vignette
-    ## "jSDM with traits"
+    ## Choler (2005)
     
     data("aravo", package = "jSDM")
     
