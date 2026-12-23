@@ -188,7 +188,7 @@ data_loading <- function(name) {
     Y <- ifelse(Y > 0, 1, 0)
     
     XData <- data %>%
-      dplyr::select(Site, Pgrazed_lag1, Precip, Protein_lag1, Height_lag1,
+      dplyr::select(Pgrazed_lag1, Precip, Protein_lag1, Height_lag1,
                     sin_month, cos_month)
     X <- data.matrix(XData)
     
